@@ -1,0 +1,85 @@
+{
+  "config": {
+    "seed": 0,
+    "data": {
+      "root": "data",
+      "val_size": 5000,
+      "batch_size": 128,
+      "num_workers": 0,
+      "mean": 0.286,
+      "std": 0.353
+    },
+    "model": {
+      "name": "CNN"
+    },
+    "optim": {
+      "name": "adam",
+      "lr": 0.001,
+      "momentum": 0.9,
+      "weight_decay": 0.0
+    },
+    "scheduler": {
+      "name": "cosine",
+      "step_size": 4,
+      "gamma": 0.3,
+      "patience": 1
+    },
+    "train": {
+      "epochs": 6,
+      "grad_accum_steps": 1,
+      "device": "cpu",
+      "threads": 4,
+      "stop_after_epoch": 3,
+      "resume": null
+    },
+    "checkpoint": {
+      "dir": "lab06/checkpoints/interrupted",
+      "name": "last.pt"
+    },
+    "mlflow": {
+      "tracking_uri": "lab06/mlruns",
+      "experiment": "lab06-fashion-mnist",
+      "run_name": "resume_part1"
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5300319809870286,
+      "train_acc": 0.8136909090909091,
+      "train_time_s": 11.981491332990117,
+      "throughput": 4590.413536298417,
+      "val_loss": 0.3711630549430847,
+      "val_acc": 0.868,
+      "lr": 0.001
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.34383304178931495,
+      "train_acc": 0.8772545454545455,
+      "train_time_s": 11.996642332989722,
+      "throughput": 4584.616134529141,
+      "val_loss": 0.3421153629302979,
+      "val_acc": 0.8732,
+      "lr": 0.0009330127018922195
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.30137779700972817,
+      "train_acc": 0.8922727272727272,
+      "train_time_s": 11.940992708026897,
+      "throughput": 4605.982211431069,
+      "val_loss": 0.3225362888336182,
+      "val_acc": 0.8822,
+      "lr": 0.0007500000000000001
+    }
+  ],
+  "summary": {
+    "test_loss": 0.33162951588630674,
+    "test_acc": 0.8818,
+    "peak_rss_mb": 534.515625,
+    "rss_start_mb": 445.421875,
+    "param_mb": 0.07816314697265625,
+    "mean_throughput": 4593.670627419542
+  }
+}

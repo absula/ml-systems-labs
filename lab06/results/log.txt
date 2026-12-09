@@ -1,0 +1,258 @@
+
+=== 2. Profiling one epoch ===
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                               backward         1.28%     157.204ms        48.55%        5.951s      13.840ms           430  
+autograd::engine::evaluate_function: ConvolutionBack...         0.27%      32.498ms        42.43%        5.201s       6.048ms           860  
+                                   ConvolutionBackward0         0.07%       8.103ms        42.13%        5.165s       6.005ms           860  
+                             aten::convolution_backward        39.31%        4.819s        42.10%        5.161s       6.001ms           860  
+                                           data_loading         0.23%      28.520ms        31.17%        3.820s       8.884ms           430  
+enumerate(DataLoader)#_SingleProcessDataLoaderIter._...        23.09%        2.830s        30.93%        3.792s       8.818ms           430  
+                                                forward         0.18%      22.010ms        18.28%        2.241s       5.212ms           430  
+                                           aten::conv2d         0.09%      11.312ms         9.65%        1.183s       1.376ms           860  
+                                      aten::convolution         0.06%       7.640ms         9.63%        1.181s       1.373ms           860  
+                                     aten::_convolution         0.07%       8.392ms         9.56%        1.172s       1.363ms           860  
+                      aten::_nnpack_spatial_convolution         9.49%        1.164s         9.50%        1.165s       1.354ms           860  
+                                       aten::max_pool2d         0.51%      61.934ms         5.87%     719.920ms     837.116us           860  
+                          aten::max_pool2d_with_indices         5.86%     717.945ms         5.86%     717.945ms     834.820us           860  
+                                              aten::sum         2.47%     302.761ms         2.50%     306.259ms       2.760us        110949  
+     autograd::engine::evaluate_function: ReluBackward0         0.53%      65.367ms         2.18%     266.967ms     310.427us           860  
+autograd::engine::evaluate_function: MaxPool2DWithIn...         0.10%      12.193ms         2.05%     251.065ms     291.936us           860  
+                                               aten::to         0.60%      73.114ms         2.03%     249.122ms       0.625us        398336  
+                                         aten::_to_copy         1.94%     238.141ms         1.97%     242.075ms       1.371us        176610  
+                                         optimizer_step         0.45%      54.761ms         1.92%     234.744ms     545.916us           430  
+                          MaxPool2DWithIndicesBackward0         0.11%      13.467ms         1.86%     227.562ms     264.607us           860  
+                 aten::max_pool2d_with_indices_backward         0.73%      89.684ms         1.84%     225.405ms     262.099us           860  
+                                          ReluBackward0         0.03%       4.231ms         1.64%     200.603ms     233.259us           860  
+                               aten::threshold_backward         1.61%     197.369ms         1.61%     197.369ms     229.499us           860  
+                                              aten::div         0.89%     109.603ms         1.53%     188.036ms       3.218us         58440  
+                                               aten::eq         0.90%     109.873ms         1.50%     183.655ms       3.313us         55430  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 12.258s
+
+{
+  "data_loading": {
+    "ms": 3820.262,
+    "share": 0.3119265425812176
+  },
+  "forward": {
+    "ms": 2241.132,
+    "share": 0.1829896892485723
+  },
+  "backward": {
+    "ms": 5951.175,
+    "share": 0.48591678844167696
+  },
+  "optimizer_step": {
+    "ms": 234.744,
+    "share": 0.019166979728533106
+  },
+  "note": "epoch wall time removed: it included the profiler post-processing (see report)"
+}
+
+=== 3. num_workers ===
+
+>>> workers_0: data.num_workers=0 train.epochs=2
+epoch  1  loss 0.5300  train_acc 0.8137  val_loss 0.3712  val_acc 0.8680  lr 1.00e-03  3983 samples/s
+epoch  2  loss 0.3438  train_acc 0.8774  val_loss 0.3415  val_acc 0.8766  lr 5.00e-04  3821 samples/s
+test_acc 0.8773  peak RSS 523 MB
+num_workers=0: train 3821/s, loader only 21475/s
+
+>>> workers_1: data.num_workers=1 train.epochs=2
+epoch  1  loss 0.5300  train_acc 0.8137  val_loss 0.3712  val_acc 0.8680  lr 1.00e-03  5591 samples/s
+epoch  2  loss 0.3418  train_acc 0.8786  val_loss 0.3335  val_acc 0.8794  lr 5.00e-04  5474 samples/s
+test_acc 0.8762  peak RSS 481 MB
+num_workers=1: train 5474/s, loader only 19356/s
+
+>>> workers_2: data.num_workers=2 train.epochs=2
+epoch  1  loss 0.5300  train_acc 0.8137  val_loss 0.3712  val_acc 0.8680  lr 1.00e-03  5388 samples/s
+epoch  2  loss 0.3418  train_acc 0.8786  val_loss 0.3335  val_acc 0.8794  lr 5.00e-04  5633 samples/s
+test_acc 0.8762  peak RSS 462 MB
+num_workers=2: train 5633/s, loader only 40458/s
+
+>>> workers_4: data.num_workers=4 train.epochs=2
+epoch  1  loss 0.5300  train_acc 0.8137  val_loss 0.3712  val_acc 0.8680  lr 1.00e-03  5457 samples/s
+epoch  2  loss 0.3418  train_acc 0.8786  val_loss 0.3335  val_acc 0.8794  lr 5.00e-04  5336 samples/s
+test_acc 0.8762  peak RSS 494 MB
+num_workers=4: train 5336/s, loader only 66046/s
+
+>>> workers_8: data.num_workers=8 train.epochs=2
+epoch  1  loss 0.5300  train_acc 0.8137  val_loss 0.3712  val_acc 0.8680  lr 1.00e-03  5179 samples/s
+epoch  2  loss 0.3418  train_acc 0.8786  val_loss 0.3335  val_acc 0.8794  lr 5.00e-04  5157 samples/s
+test_acc 0.8762  peak RSS 455 MB
+num_workers=8: train 5157/s, loader only 57041/s
+
+=== 4. Batch size ===
+
+>>> batch_32: data.batch_size=32 train.epochs=5
+epoch  1  loss 0.4306  train_acc 0.8456  val_loss 0.3203  val_acc 0.8850  lr 1.00e-03  3728 samples/s
+epoch  2  loss 0.2981  train_acc 0.8934  val_loss 0.2907  val_acc 0.8962  lr 9.05e-04  3594 samples/s
+epoch  3  loss 0.2565  train_acc 0.9079  val_loss 0.2604  val_acc 0.9056  lr 6.55e-04  3526 samples/s
+epoch  4  loss 0.2261  train_acc 0.9181  val_loss 0.2566  val_acc 0.9092  lr 3.45e-04  3657 samples/s
+epoch  5  loss 0.2061  train_acc 0.9261  val_loss 0.2431  val_acc 0.9142  lr 9.55e-05  3649 samples/s
+test_acc 0.9086  peak RSS 595 MB
+
+>>> batch_64: data.batch_size=64 train.epochs=5
+epoch  1  loss 0.4718  train_acc 0.8314  val_loss 0.3450  val_acc 0.8732  lr 1.00e-03  4295 samples/s
+epoch  2  loss 0.3186  train_acc 0.8859  val_loss 0.3051  val_acc 0.8924  lr 9.05e-04  4571 samples/s
+epoch  3  loss 0.2778  train_acc 0.8999  val_loss 0.2850  val_acc 0.8970  lr 6.55e-04  4563 samples/s
+epoch  4  loss 0.2496  train_acc 0.9103  val_loss 0.2702  val_acc 0.9020  lr 3.45e-04  4381 samples/s
+epoch  5  loss 0.2328  train_acc 0.9168  val_loss 0.2575  val_acc 0.9102  lr 9.55e-05  4562 samples/s
+test_acc 0.9032  peak RSS 532 MB
+
+>>> batch_128: data.batch_size=128 train.epochs=5
+epoch  1  loss 0.5300  train_acc 0.8137  val_loss 0.3712  val_acc 0.8680  lr 1.00e-03  4078 samples/s
+epoch  2  loss 0.3438  train_acc 0.8776  val_loss 0.3416  val_acc 0.8738  lr 9.05e-04  3944 samples/s
+epoch  3  loss 0.3012  train_acc 0.8925  val_loss 0.3220  val_acc 0.8828  lr 6.55e-04  4284 samples/s
+epoch  4  loss 0.2759  train_acc 0.9012  val_loss 0.2912  val_acc 0.8958  lr 3.45e-04  4628 samples/s
+epoch  5  loss 0.2616  train_acc 0.9067  val_loss 0.2813  val_acc 0.8996  lr 9.55e-05  4423 samples/s
+test_acc 0.8961  peak RSS 566 MB
+
+>>> batch_256: data.batch_size=256 train.epochs=5
+epoch  1  loss 0.6194  train_acc 0.7866  val_loss 0.4092  val_acc 0.8544  lr 1.00e-03  3851 samples/s
+epoch  2  loss 0.3765  train_acc 0.8665  val_loss 0.3605  val_acc 0.8722  lr 9.05e-04  4726 samples/s
+epoch  3  loss 0.3339  train_acc 0.8811  val_loss 0.3347  val_acc 0.8766  lr 6.55e-04  4854 samples/s
+epoch  4  loss 0.3085  train_acc 0.8912  val_loss 0.3168  val_acc 0.8878  lr 3.45e-04  4645 samples/s
+epoch  5  loss 0.2952  train_acc 0.8949  val_loss 0.3111  val_acc 0.8920  lr 9.55e-05  4757 samples/s
+test_acc 0.8856  peak RSS 519 MB
+
+>>> batch_512: data.batch_size=512 train.epochs=5
+epoch  1  loss 0.7549  train_acc 0.7525  val_loss 0.4614  val_acc 0.8316  lr 1.00e-03  4952 samples/s
+epoch  2  loss 0.4190  train_acc 0.8508  val_loss 0.3932  val_acc 0.8572  lr 9.05e-04  4909 samples/s
+epoch  3  loss 0.3687  train_acc 0.8699  val_loss 0.3587  val_acc 0.8694  lr 6.55e-04  4365 samples/s
+epoch  4  loss 0.3442  train_acc 0.8778  val_loss 0.3550  val_acc 0.8718  lr 3.45e-04  4836 samples/s
+epoch  5  loss 0.3332  train_acc 0.8818  val_loss 0.3437  val_acc 0.8792  lr 9.55e-05  4860 samples/s
+test_acc 0.8728  peak RSS 636 MB
+
+=== 5. Optimizers x schedulers ===
+
+>>> sgd_step: optim.name=sgd optim.lr=0.05 scheduler.name=step train.epochs=10
+epoch  1  loss 0.4592  train_acc 0.8383  val_loss 0.3256  val_acc 0.8794  lr 5.00e-02  4784 samples/s
+epoch  2  loss 0.3106  train_acc 0.8888  val_loss 0.3322  val_acc 0.8828  lr 5.00e-02  4425 samples/s
+epoch  3  loss 0.2782  train_acc 0.9001  val_loss 0.2705  val_acc 0.9014  lr 5.00e-02  4726 samples/s
+epoch  4  loss 0.2547  train_acc 0.9076  val_loss 0.3010  val_acc 0.8888  lr 5.00e-02  4532 samples/s
+epoch  5  loss 0.2105  train_acc 0.9238  val_loss 0.2332  val_acc 0.9172  lr 1.50e-02  4653 samples/s
+epoch  6  loss 0.2001  train_acc 0.9278  val_loss 0.2380  val_acc 0.9176  lr 1.50e-02  4602 samples/s
+epoch  7  loss 0.1948  train_acc 0.9295  val_loss 0.2319  val_acc 0.9168  lr 1.50e-02  4705 samples/s
+epoch  8  loss 0.1887  train_acc 0.9312  val_loss 0.2332  val_acc 0.9174  lr 1.50e-02  4682 samples/s
+epoch  9  loss 0.1701  train_acc 0.9381  val_loss 0.2227  val_acc 0.9218  lr 4.50e-03  4639 samples/s
+epoch 10  loss 0.1664  train_acc 0.9413  val_loss 0.2243  val_acc 0.9214  lr 4.50e-03  4736 samples/s
+test_acc 0.9107  peak RSS 527 MB
+
+>>> sgd_cosine: optim.name=sgd optim.lr=0.05 scheduler.name=cosine train.epochs=10
+epoch  1  loss 0.4592  train_acc 0.8383  val_loss 0.3256  val_acc 0.8794  lr 5.00e-02  4715 samples/s
+epoch  2  loss 0.3096  train_acc 0.8893  val_loss 0.3234  val_acc 0.8828  lr 4.88e-02  4767 samples/s
+epoch  3  loss 0.2744  train_acc 0.9012  val_loss 0.2813  val_acc 0.8962  lr 4.52e-02  4626 samples/s
+epoch  4  loss 0.2488  train_acc 0.9096  val_loss 0.2998  val_acc 0.8928  lr 3.97e-02  4558 samples/s
+epoch  5  loss 0.2310  train_acc 0.9157  val_loss 0.2562  val_acc 0.9040  lr 3.27e-02  4644 samples/s
+epoch  6  loss 0.2119  train_acc 0.9234  val_loss 0.2471  val_acc 0.9078  lr 2.50e-02  4665 samples/s
+epoch  7  loss 0.1941  train_acc 0.9287  val_loss 0.2381  val_acc 0.9138  lr 1.73e-02  3946 samples/s
+epoch  8  loss 0.1786  train_acc 0.9338  val_loss 0.2331  val_acc 0.9140  lr 1.03e-02  4559 samples/s
+epoch  9  loss 0.1664  train_acc 0.9399  val_loss 0.2269  val_acc 0.9166  lr 4.77e-03  4657 samples/s
+epoch 10  loss 0.1589  train_acc 0.9440  val_loss 0.2252  val_acc 0.9186  lr 1.22e-03  4662 samples/s
+test_acc 0.9131  peak RSS 591 MB
+
+>>> sgd_plateau: optim.name=sgd optim.lr=0.05 scheduler.name=plateau train.epochs=10
+epoch  1  loss 0.4592  train_acc 0.8383  val_loss 0.3256  val_acc 0.8794  lr 5.00e-02  4720 samples/s
+epoch  2  loss 0.3106  train_acc 0.8888  val_loss 0.3322  val_acc 0.8828  lr 5.00e-02  4697 samples/s
+epoch  3  loss 0.2782  train_acc 0.9001  val_loss 0.2705  val_acc 0.9014  lr 5.00e-02  4649 samples/s
+epoch  4  loss 0.2547  train_acc 0.9076  val_loss 0.3010  val_acc 0.8888  lr 5.00e-02  4494 samples/s
+epoch  5  loss 0.2458  train_acc 0.9103  val_loss 0.2635  val_acc 0.9044  lr 5.00e-02  4667 samples/s
+epoch  6  loss 0.2341  train_acc 0.9147  val_loss 0.2744  val_acc 0.8998  lr 5.00e-02  4699 samples/s
+epoch  7  loss 0.2267  train_acc 0.9168  val_loss 0.2728  val_acc 0.9024  lr 5.00e-02  4650 samples/s
+epoch  8  loss 0.1813  train_acc 0.9343  val_loss 0.2418  val_acc 0.9120  lr 1.50e-02  4650 samples/s
+epoch  9  loss 0.1708  train_acc 0.9383  val_loss 0.2321  val_acc 0.9148  lr 1.50e-02  4697 samples/s
+epoch 10  loss 0.1651  train_acc 0.9403  val_loss 0.2376  val_acc 0.9130  lr 1.50e-02  4646 samples/s
+test_acc 0.9101  peak RSS 536 MB
+
+>>> adam_step: optim.name=adam optim.lr=0.001 scheduler.name=step train.epochs=10
+epoch  1  loss 0.5300  train_acc 0.8137  val_loss 0.3712  val_acc 0.8680  lr 1.00e-03  4609 samples/s
+epoch  2  loss 0.3442  train_acc 0.8774  val_loss 0.3437  val_acc 0.8718  lr 1.00e-03  4655 samples/s
+epoch  3  loss 0.3029  train_acc 0.8915  val_loss 0.3220  val_acc 0.8808  lr 1.00e-03  4673 samples/s
+epoch  4  loss 0.2790  train_acc 0.9000  val_loss 0.2890  val_acc 0.8972  lr 1.00e-03  4679 samples/s
+epoch  5  loss 0.2478  train_acc 0.9112  val_loss 0.2625  val_acc 0.9062  lr 3.00e-04  4698 samples/s
+epoch  6  loss 0.2408  train_acc 0.9141  val_loss 0.2659  val_acc 0.9048  lr 3.00e-04  4342 samples/s
+epoch  7  loss 0.2353  train_acc 0.9167  val_loss 0.2584  val_acc 0.9090  lr 3.00e-04  3534 samples/s
+epoch  8  loss 0.2294  train_acc 0.9179  val_loss 0.2573  val_acc 0.9056  lr 3.00e-04  4284 samples/s
+epoch  9  loss 0.2186  train_acc 0.9225  val_loss 0.2535  val_acc 0.9106  lr 9.00e-05  4551 samples/s
+epoch 10  loss 0.2166  train_acc 0.9229  val_loss 0.2497  val_acc 0.9118  lr 9.00e-05  4258 samples/s
+test_acc 0.9052  peak RSS 543 MB
+
+>>> adam_cosine: optim.name=adam optim.lr=0.001 scheduler.name=cosine train.epochs=10
+epoch  1  loss 0.5300  train_acc 0.8137  val_loss 0.3712  val_acc 0.8680  lr 1.00e-03  4238 samples/s
+epoch  2  loss 0.3440  train_acc 0.8773  val_loss 0.3436  val_acc 0.8730  lr 9.76e-04  4168 samples/s
+epoch  3  loss 0.3022  train_acc 0.8920  val_loss 0.3229  val_acc 0.8800  lr 9.05e-04  4347 samples/s
+epoch  4  loss 0.2784  train_acc 0.9004  val_loss 0.2903  val_acc 0.8966  lr 7.94e-04  4383 samples/s
+epoch  5  loss 0.2598  train_acc 0.9057  val_loss 0.2734  val_acc 0.8964  lr 6.55e-04  4050 samples/s
+epoch  6  loss 0.2443  train_acc 0.9123  val_loss 0.2721  val_acc 0.9004  lr 5.00e-04  4196 samples/s
+epoch  7  loss 0.2326  train_acc 0.9173  val_loss 0.2559  val_acc 0.9114  lr 3.45e-04  4020 samples/s
+epoch  8  loss 0.2225  train_acc 0.9204  val_loss 0.2557  val_acc 0.9072  lr 2.06e-04  4228 samples/s
+epoch  9  loss 0.2158  train_acc 0.9235  val_loss 0.2522  val_acc 0.9108  lr 9.55e-05  3503 samples/s
+epoch 10  loss 0.2121  train_acc 0.9244  val_loss 0.2485  val_acc 0.9118  lr 2.45e-05  4003 samples/s
+test_acc 0.9078  peak RSS 467 MB
+
+>>> adam_plateau: optim.name=adam optim.lr=0.001 scheduler.name=plateau train.epochs=10
+epoch  1  loss 0.5300  train_acc 0.8137  val_loss 0.3712  val_acc 0.8680  lr 1.00e-03  3865 samples/s
+epoch  2  loss 0.3442  train_acc 0.8774  val_loss 0.3437  val_acc 0.8718  lr 1.00e-03  4504 samples/s
+epoch  3  loss 0.3029  train_acc 0.8915  val_loss 0.3220  val_acc 0.8808  lr 1.00e-03  4277 samples/s
+epoch  4  loss 0.2790  train_acc 0.9000  val_loss 0.2890  val_acc 0.8972  lr 1.00e-03  4441 samples/s
+epoch  5  loss 0.2618  train_acc 0.9053  val_loss 0.2850  val_acc 0.8904  lr 1.00e-03  4602 samples/s
+epoch  6  loss 0.2457  train_acc 0.9123  val_loss 0.2698  val_acc 0.9024  lr 1.00e-03  4557 samples/s
+epoch  7  loss 0.2345  train_acc 0.9154  val_loss 0.2578  val_acc 0.9068  lr 1.00e-03  4580 samples/s
+epoch  8  loss 0.2228  train_acc 0.9199  val_loss 0.2448  val_acc 0.9102  lr 1.00e-03  4546 samples/s
+epoch  9  loss 0.2133  train_acc 0.9227  val_loss 0.2452  val_acc 0.9150  lr 1.00e-03  4559 samples/s
+epoch 10  loss 0.2059  train_acc 0.9261  val_loss 0.2529  val_acc 0.9074  lr 1.00e-03  4539 samples/s
+test_acc 0.9054  peak RSS 446 MB
+
+=== 6. Gradient accumulation ===
+
+>>> accum_batch256: data.batch_size=256 train.grad_accum_steps=1 train.epochs=5
+epoch  1  loss 0.6194  train_acc 0.7866  val_loss 0.4092  val_acc 0.8544  lr 1.00e-03  4258 samples/s
+epoch  2  loss 0.3765  train_acc 0.8665  val_loss 0.3605  val_acc 0.8722  lr 9.05e-04  4319 samples/s
+epoch  3  loss 0.3339  train_acc 0.8811  val_loss 0.3347  val_acc 0.8766  lr 6.55e-04  4547 samples/s
+epoch  4  loss 0.3085  train_acc 0.8912  val_loss 0.3168  val_acc 0.8878  lr 3.45e-04  4524 samples/s
+epoch  5  loss 0.2952  train_acc 0.8949  val_loss 0.3111  val_acc 0.8920  lr 9.55e-05  4523 samples/s
+test_acc 0.8856  peak RSS 598 MB
+
+>>> accum_batch64_accum4: data.batch_size=64 train.grad_accum_steps=4 train.epochs=5
+epoch  1  loss 0.6194  train_acc 0.7866  val_loss 0.4105  val_acc 0.8532  lr 1.00e-03  4230 samples/s
+epoch  2  loss 0.3765  train_acc 0.8663  val_loss 0.3594  val_acc 0.8720  lr 9.05e-04  4196 samples/s
+epoch  3  loss 0.3340  train_acc 0.8811  val_loss 0.3337  val_acc 0.8770  lr 6.55e-04  3742 samples/s
+epoch  4  loss 0.3085  train_acc 0.8914  val_loss 0.3166  val_acc 0.8882  lr 3.45e-04  4149 samples/s
+epoch  5  loss 0.2952  train_acc 0.8947  val_loss 0.3111  val_acc 0.8918  lr 9.55e-05  4048 samples/s
+test_acc 0.8858  peak RSS 481 MB
+
+>>> accum_batch64: data.batch_size=64 train.grad_accum_steps=1 train.epochs=5
+epoch  1  loss 0.4718  train_acc 0.8314  val_loss 0.3450  val_acc 0.8732  lr 1.00e-03  4489 samples/s
+epoch  2  loss 0.3186  train_acc 0.8859  val_loss 0.3051  val_acc 0.8924  lr 9.05e-04  3997 samples/s
+epoch  3  loss 0.2778  train_acc 0.8999  val_loss 0.2850  val_acc 0.8970  lr 6.55e-04  4258 samples/s
+epoch  4  loss 0.2496  train_acc 0.9103  val_loss 0.2702  val_acc 0.9020  lr 3.45e-04  4416 samples/s
+epoch  5  loss 0.2328  train_acc 0.9168  val_loss 0.2575  val_acc 0.9102  lr 9.55e-05  4282 samples/s
+test_acc 0.9032  peak RSS 515 MB
+
+=== 7. Interrupt and resume ===
+
+>>> resume_full: train.epochs=6 checkpoint.dir=lab06/checkpoints/full
+epoch  1  loss 0.5300  train_acc 0.8137  val_loss 0.3712  val_acc 0.8680  lr 1.00e-03  4243 samples/s
+epoch  2  loss 0.3438  train_acc 0.8773  val_loss 0.3421  val_acc 0.8732  lr 9.33e-04  4568 samples/s
+epoch  3  loss 0.3014  train_acc 0.8923  val_loss 0.3225  val_acc 0.8822  lr 7.50e-04  4565 samples/s
+epoch  4  loss 0.2763  train_acc 0.9010  val_loss 0.2922  val_acc 0.8964  lr 5.00e-04  4563 samples/s
+epoch  5  loss 0.2594  train_acc 0.9074  val_loss 0.2715  val_acc 0.9042  lr 2.50e-04  4415 samples/s
+epoch  6  loss 0.2485  train_acc 0.9115  val_loss 0.2723  val_acc 0.9058  lr 6.70e-05  4552 samples/s
+test_acc 0.8978  peak RSS 462 MB
+
+>>> resume_part1: train.epochs=6 train.stop_after_epoch=3 checkpoint.dir=lab06/checkpoints/interrupted
+epoch  1  loss 0.5300  train_acc 0.8137  val_loss 0.3712  val_acc 0.8680  lr 1.00e-03  4590 samples/s
+epoch  2  loss 0.3438  train_acc 0.8773  val_loss 0.3421  val_acc 0.8732  lr 9.33e-04  4585 samples/s
+epoch  3  loss 0.3014  train_acc 0.8923  val_loss 0.3225  val_acc 0.8822  lr 7.50e-04  4606 samples/s
+stopping after epoch 3 (simulated interruption)
+test_acc 0.8818  peak RSS 535 MB
+
+>>> resume_part2: train.epochs=6 checkpoint.dir=lab06/checkpoints/interrupted train.resume=lab06/checkpoints/interrupted/last.pt
+resumed from lab06/checkpoints/interrupted/last.pt at epoch 3
+epoch  4  loss 0.2763  train_acc 0.9010  val_loss 0.2922  val_acc 0.8964  lr 5.00e-04  4459 samples/s
+epoch  5  loss 0.2594  train_acc 0.9074  val_loss 0.2715  val_acc 0.9042  lr 2.50e-04  4234 samples/s
+epoch  6  loss 0.2485  train_acc 0.9115  val_loss 0.2723  val_acc 0.9058  lr 6.70e-05  4362 samples/s
+test_acc 0.8978  peak RSS 674 MB
+exported 22 MLflow runs to results/mlflow_runs.csv

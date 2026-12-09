@@ -1,0 +1,75 @@
+{
+  "config": {
+    "seed": 0,
+    "data": {
+      "root": "data",
+      "val_size": 5000,
+      "batch_size": 128,
+      "num_workers": 0,
+      "mean": 0.286,
+      "std": 0.353
+    },
+    "model": {
+      "name": "CNN"
+    },
+    "optim": {
+      "name": "adam",
+      "lr": 0.001,
+      "momentum": 0.9,
+      "weight_decay": 0.0
+    },
+    "scheduler": {
+      "name": "cosine",
+      "step_size": 4,
+      "gamma": 0.3,
+      "patience": 1
+    },
+    "train": {
+      "epochs": 2,
+      "grad_accum_steps": 1,
+      "device": "cpu",
+      "threads": 4,
+      "stop_after_epoch": null,
+      "resume": null
+    },
+    "checkpoint": {
+      "dir": "lab06/checkpoints",
+      "name": "last.pt"
+    },
+    "mlflow": {
+      "tracking_uri": "lab06/mlruns",
+      "experiment": "lab06-fashion-mnist",
+      "run_name": "workers_0"
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5300319809870286,
+      "train_acc": 0.8136909090909091,
+      "train_time_s": 13.809471624961589,
+      "throughput": 3982.7736711217567,
+      "val_loss": 0.3711630549430847,
+      "val_acc": 0.868,
+      "lr": 0.001
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.3438163678992878,
+      "train_acc": 0.8774,
+      "train_time_s": 14.394409624976106,
+      "throughput": 3820.9278069013753,
+      "val_loss": 0.3414920751094818,
+      "val_acc": 0.8766,
+      "lr": 0.0005
+    }
+  ],
+  "summary": {
+    "test_loss": 0.35219458808898924,
+    "test_acc": 0.8773,
+    "peak_rss_mb": 522.9375,
+    "rss_start_mb": 420.828125,
+    "param_mb": 0.07816314697265625,
+    "mean_throughput": 3901.850739011566
+  }
+}

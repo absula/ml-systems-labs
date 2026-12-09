@@ -1,0 +1,43 @@
+# Lab 6 training configuration. train.py reads only this file; every experiment in
+# experiments.py is this file plus a few --set overrides (see results/*.json "config").
+seed: 0
+
+data:
+  root: data                # relative to the repo root, git-ignored
+  val_size: 5000
+  batch_size: 128
+  num_workers: 0
+  mean: 0.2860
+  std: 0.3530
+
+model:
+  name: CNN                 # best Lab 3 model (89.19% test accuracy, 20,490 params)
+
+optim:
+  name: adam                # adam | sgd
+  lr: 0.001
+  momentum: 0.9             # sgd only
+  weight_decay: 0.0
+
+scheduler:
+  name: cosine              # none | step | cosine | plateau
+  step_size: 4              # step: decay every 4 epochs
+  gamma: 0.3                # step + plateau factor
+  patience: 1               # plateau
+
+train:
+  epochs: 10
+  grad_accum_steps: 1       # optimizer step every N mini-batches
+  device: cpu               # cpu | mps | cuda; cpu so the profiler sees real kernel times
+  threads: 4
+  stop_after_epoch: null    # simulate an interruption after this epoch
+  resume: null              # path to a checkpoint to continue from
+
+checkpoint:
+  dir: lab06/checkpoints    # git-ignored
+  name: last.pt
+
+mlflow:
+  tracking_uri: lab06/mlruns  # git-ignored; runs exported to results/mlflow_runs.csv
+  experiment: lab06-fashion-mnist
+  run_name: baseline
