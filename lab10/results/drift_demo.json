@@ -1,0 +1,71 @@
+{
+  "phase_a": {
+    "accuracy": 0.865,
+    "drift": {
+      "time": "2026-12-09T20:29:11.620+00:00",
+      "n_recent": 200,
+      "features": {
+        "mean": {
+          "ks_p": 0.8386656658481504,
+          "psi": 0.025859781316792063,
+          "ref_mean": 0.2871318459510803,
+          "recent_mean": 0.2833052531443536,
+          "drift": false
+        },
+        "std": {
+          "ks_p": 0.9096346080173313,
+          "psi": 0.037236205177689385,
+          "ref_mean": 0.32113754749298096,
+          "recent_mean": 0.3194611778482795,
+          "drift": false
+        },
+        "ink": {
+          "ks_p": 0.7159753578488752,
+          "psi": 0.020153788253791122,
+          "ref_mean": 0.3165777921676636,
+          "recent_mean": 0.30875,
+          "drift": false
+        }
+      },
+      "alert": false
+    }
+  },
+  "phase_b": {
+    "accuracy": 0.47,
+    "drift": {
+      "time": "2026-12-09T20:29:11.843+00:00",
+      "n_recent": 200,
+      "features": {
+        "mean": {
+          "ks_p": 8.452014677922646e-127,
+          "psi": 6.296547469883146,
+          "ref_mean": 0.2871318459510803,
+          "recent_mean": 0.526432785987854,
+          "drift": true
+        },
+        "std": {
+          "ks_p": 3.534644387412861e-106,
+          "psi": 5.871843090662361,
+          "ref_mean": 0.32113754749298096,
+          "recent_mean": 0.19486834276467563,
+          "drift": true
+        },
+        "ink": {
+          "ks_p": 6.893513768595919e-10,
+          "psi": 0.9201967057953708,
+          "ref_mean": 0.3165777921676636,
+          "recent_mean": 0.4157142857142857,
+          "drift": true
+        }
+      },
+      "alert": true
+    }
+  },
+  "policy_example": {
+    "retrain": true,
+    "reasons": [
+      "drift alert on 3 consecutive days (limit 3)",
+      "accuracy dropped 0.395 (limit 0.05)"
+    ]
+  }
+}

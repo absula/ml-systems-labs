@@ -1,0 +1,41 @@
+{
+  "version": "student_kd-4710dc02",
+  "source": "lab08/results/onnx/student_kd.onnx",
+  "sha256": "4710dc024ab746bf8e6ff86167fcb2e98af505643c42191f846d022b1280046a",
+  "architecture": "SmallCNN (Lab 7 distilled student), 105,866 params, fp32 ONNX opset 17",
+  "lab8_test_accuracy": 0.9091,
+  "regression_threshold": 0.8891,
+  "input_schema": {
+    "name": "image",
+    "shape": [
+      28,
+      28
+    ],
+    "dtype": "float32",
+    "range": [
+      0.0,
+      1.0
+    ],
+    "meaning": "grayscale pixels / 255"
+  },
+  "normalisation": {
+    "mean": 0.286,
+    "std": 0.353,
+    "applied_by": "service"
+  },
+  "output_schema": {
+    "probabilities": "10 floats, softmax, sum to 1",
+    "classes": [
+      "T-shirt/top",
+      "Trouser",
+      "Pullover",
+      "Dress",
+      "Coat",
+      "Sandal",
+      "Shirt",
+      "Sneaker",
+      "Bag",
+      "Ankle boot"
+    ]
+  }
+}
