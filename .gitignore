@@ -6,3 +6,4 @@ __pycache__/
 mlruns/
 checkpoints/
 .pytest_cache/
+!lab10/tests/data/
