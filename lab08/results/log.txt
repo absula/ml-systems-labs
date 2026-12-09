@@ -1,0 +1,43 @@
+quantization backend: qnnpack (arm64, torch 2.3.1)
+
+=== 1. Manual symmetric quantization ===
+classifier.2.weight (f 8-bit per-tensor   MSE 3.767e-07  SQNR  32.5 dB  zeros 0.05
+classifier.2.weight (f 8-bit per-channel  MSE 1.166e-07  SQNR  37.6 dB  zeros 0.02
+classifier.2.weight (f 4-bit per-tensor   MSE 1.091e-04  SQNR   7.9 dB  zeros 0.69
+classifier.2.weight (f 4-bit per-channel  MSE 3.832e-05  SQNR  12.5 dB  zeros 0.29
+classifier.2.weight (f 2-bit per-tensor   MSE 6.675e-04  SQNR   0.1 dB  zeros 1.00
+classifier.2.weight (f 2-bit per-channel  MSE 6.031e-04  SQNR   0.5 dB  zeros 0.89
+features.5.weight (con 8-bit per-tensor   MSE 5.776e-07  SQNR  36.1 dB  zeros 0.02
+features.5.weight (con 8-bit per-channel  MSE 1.464e-07  SQNR  42.1 dB  zeros 0.01
+features.5.weight (con 4-bit per-tensor   MSE 1.891e-04  SQNR  10.9 dB  zeros 0.38
+features.5.weight (con 4-bit per-channel  MSE 4.863e-05  SQNR  16.8 dB  zeros 0.19
+features.5.weight (con 2-bit per-tensor   MSE 2.313e-03  SQNR   0.1 dB  zeros 1.00
+features.5.weight (con 2-bit per-channel  MSE 1.725e-03  SQNR   1.3 dB  zeros 0.90
+all weights 8-bit per-tensor : test acc 0.9325
+all weights 8-bit per-channel: test acc 0.9331
+all weights 4-bit per-tensor : test acc 0.9240
+all weights 4-bit per-channel: test acc 0.9307
+all weights 2-bit per-tensor : test acc 0.1453
+all weights 2-bit per-channel: test acc 0.2836
+
+=== 2-3, 5. Variants ===
+baseline               acc 0.9332  size 3.953 MB  lat b1 0.524 ms  b64 22.974 ms
+pruned (structured25)  acc 0.9320  size 2.901 MB  lat b1 0.277 ms  b64 17.342 ms
+distilled (student_kd) acc 0.9091  size 0.407 MB  lat b1 0.082 ms  b64 3.191 ms
+dynamic quant          acc 0.9325  size 1.258 MB  lat b1 0.544 ms  b64 24.497 ms
+static quant           acc 0.9342  size 0.996 MB  lat b1 0.626 ms  b64 23.233 ms
+pruned + static quant  acc 0.9321  size 0.733 MB  lat b1 0.500 ms  b64 15.095 ms
+distilled + static quant acc 0.9097  size 0.108 MB  lat b1 0.242 ms  b64 3.110 ms
+pruned + dynamic quant acc 0.9323  size 0.879 MB  lat b1 0.393 ms  b64 17.546 ms
+distilled + dynamic quant acc 0.9095  size 0.119 MB  lat b1 0.214 ms  b64 3.266 ms
+
+=== 3. Calibration data matters: same 500-image budget, different calibration sets ===
+  500 random training images (used above)                                test acc 0.9342
+  500 standard-normal noise images                                       test acc 0.9331
+  500 training images of one class (Trouser)                             test acc 0.9344
+  500 training images without normalisation (bug: raw [0, 1] pixels)     test acc 0.6690
+  500 blank images (all background)                                      test acc 0.7555
+
+=== 4. ONNX export ===
+baseline: {'path': 'lab08/results/onnx/baseline.onnx', 'size_mb': 3.9511146545410156, 'max_abs_diff': 1.9073486328125e-05, 'within_1e-4': True, 'argmax_agreement': 1.0, 'ort_latency_b1_ms': 0.7544164836872369, 'ort_latency_b64_ms': 20.171290991129354, 'ort_test_acc': 0.9332, 'torch_latency_b1_ms': 0.2846255083568394, 'torch_latency_b64_ms': 22.761250525945798}
+student_kd: {'path': 'lab08/results/onnx/student_kd.onnx', 'size_mb': 0.40584659576416016, 'max_abs_diff': 2.193450927734375e-05, 'within_1e-4': True, 'argmax_agreement': 1.0, 'ort_latency_b1_ms': 0.04095799522474408, 'ort_latency_b64_ms': 1.429541502147913, 'ort_test_acc': 0.9091, 'torch_latency_b1_ms': 0.07874995935708284, 'torch_latency_b64_ms': 3.205895976861939}

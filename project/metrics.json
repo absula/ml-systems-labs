@@ -1,0 +1,35 @@
+{
+  "model": "IncomeMLP 107-64-32-1 (fp32)",
+  "params": 9025,
+  "size_kb": 37.931640625,
+  "threshold_from_val": 0.31,
+  "epochs_trained": 13,
+  "test": {
+    "f1": 0.699812147777082,
+    "accuracy": 0.8364157510407425,
+    "precision": 0.6237999553471757,
+    "recall": 0.7969195664575014,
+    "roc_auc": 0.915750318143816,
+    "n": 14653
+  },
+  "latency_ms_cpu_1thread": {
+    "model_only": {
+      "p50": 0.016167003195732832,
+      "p95": 0.01654098741710186
+    },
+    "preprocess_plus_model": {
+      "p50": 1.4889374724589288,
+      "p95": 3.533415962010622
+    }
+  },
+  "reference_lab4_logreg": {
+    "f1": 0.6696,
+    "accuracy": 0.8578
+  },
+  "constraints": {
+    "latency_ms_max": 50,
+    "size_mb_max": 5
+  },
+  "torch": "2.3.1",
+  "seed": 42
+}
