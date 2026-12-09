@@ -1,0 +1,120 @@
+
+=== 1. Oversized baseline ===
+  [baseline] epoch 1: loss 0.4351  val_acc 0.8846
+  [baseline] epoch 2: loss 0.2625  val_acc 0.9076
+  [baseline] epoch 3: loss 0.2100  val_acc 0.9132
+  [baseline] epoch 4: loss 0.1751  val_acc 0.9178
+  [baseline] epoch 5: loss 0.1492  val_acc 0.9290
+  [baseline] epoch 6: loss 0.1244  val_acc 0.9308
+  [baseline] epoch 7: loss 0.1039  val_acc 0.9324
+  [baseline] epoch 8: loss 0.0921  val_acc 0.9324
+{'params': 1035132, 'nonzero_params': 1035132, 'size_mb': 3.9525604248046875, 'flops': 60138936, 'latency_b1_ms': 0.5320630152709782, 'latency_b64_ms': 21.838604006916285, 'acc': 0.9332, 'val_acc': 0.9324, 'train_s': 101.11359241697937, 'epochs': 8}
+
+=== 2. Unstructured magnitude pruning ===
+  [global 0.00] epoch 1: loss 0.0931  val_acc 0.9332
+  [global 0.00] epoch 2: loss 0.0869  val_acc 0.9326
+  [global 0.00] epoch 3: loss 0.0807  val_acc 0.9336
+global target 0.00  actual 0.000  acc before ft 0.9332  after ft 0.9342
+  [global 0.25] epoch 1: loss 0.0922  val_acc 0.9338
+  [global 0.25] epoch 2: loss 0.0868  val_acc 0.9340
+  [global 0.25] epoch 3: loss 0.0823  val_acc 0.9344
+global target 0.25  actual 0.250  acc before ft 0.9333  after ft 0.9346
+  [global 0.50] epoch 1: loss 0.0919  val_acc 0.9330
+  [global 0.50] epoch 2: loss 0.0883  val_acc 0.9352
+  [global 0.50] epoch 3: loss 0.0843  val_acc 0.9352
+global target 0.50  actual 0.500  acc before ft 0.9335  after ft 0.9340
+  [global 0.75] epoch 1: loss 0.1001  val_acc 0.9334
+  [global 0.75] epoch 2: loss 0.0933  val_acc 0.9328
+  [global 0.75] epoch 3: loss 0.0906  val_acc 0.9330
+global target 0.75  actual 0.750  acc before ft 0.9297  after ft 0.9344
+  [global 0.90] epoch 1: loss 0.1694  val_acc 0.9268
+  [global 0.90] epoch 2: loss 0.1327  val_acc 0.9280
+  [global 0.90] epoch 3: loss 0.1277  val_acc 0.9284
+global target 0.90  actual 0.900  acc before ft 0.9104  after ft 0.9314
+  [global 0.95] epoch 1: loss 0.4246  val_acc 0.9132
+  [global 0.95] epoch 2: loss 0.2126  val_acc 0.9170
+  [global 0.95] epoch 3: loss 0.1954  val_acc 0.9176
+global target 0.95  actual 0.950  acc before ft 0.8535  after ft 0.9182
+  [layer 0.00] epoch 1: loss 0.0940  val_acc 0.9320
+  [layer 0.00] epoch 2: loss 0.0868  val_acc 0.9318
+  [layer 0.00] epoch 3: loss 0.0807  val_acc 0.9348
+layer  target 0.00  actual 0.000  acc before ft 0.9332  after ft 0.9351
+  [layer 0.25] epoch 1: loss 0.0965  val_acc 0.9332
+  [layer 0.25] epoch 2: loss 0.0892  val_acc 0.9336
+  [layer 0.25] epoch 3: loss 0.0836  val_acc 0.9344
+layer  target 0.25  actual 0.250  acc before ft 0.9301  after ft 0.9337
+  [layer 0.50] epoch 1: loss 0.1214  val_acc 0.9330
+  [layer 0.50] epoch 2: loss 0.1039  val_acc 0.9304
+  [layer 0.50] epoch 3: loss 0.0968  val_acc 0.9326
+layer  target 0.50  actual 0.500  acc before ft 0.8726  after ft 0.9331
+  [layer 0.75] epoch 1: loss 0.2923  val_acc 0.9142
+  [layer 0.75] epoch 2: loss 0.1846  val_acc 0.9200
+  [layer 0.75] epoch 3: loss 0.1667  val_acc 0.9194
+layer  target 0.75  actual 0.750  acc before ft 0.6760  after ft 0.9207
+  [layer 0.90] epoch 1: loss 1.2132  val_acc 0.8012
+  [layer 0.90] epoch 2: loss 0.5153  val_acc 0.8412
+  [layer 0.90] epoch 3: loss 0.4422  val_acc 0.8524
+layer  target 0.90  actual 0.900  acc before ft 0.2541  after ft 0.8502
+  [layer 0.95] epoch 1: loss 1.9470  val_acc 0.6888
+  [layer 0.95] epoch 2: loss 1.0138  val_acc 0.7480
+  [layer 0.95] epoch 3: loss 0.7690  val_acc 0.7568
+layer  target 0.95  actual 0.950  acc before ft 0.2205  after ft 0.7526
+
+=== 2. Structured filter pruning ===
+  [filters -10%] epoch 1: loss 0.1017  val_acc 0.9330
+  [filters -10%] epoch 2: loss 0.0923  val_acc 0.9330
+  [filters -10%] epoch 3: loss 0.0867  val_acc 0.9348
+filters -10%: widths (29, 58, 115, 150)  params 922,541  acc before ft 0.9109 after 0.9332  lat b1 0.430 ms
+  [filters -25%] epoch 1: loss 0.1297  val_acc 0.9298
+  [filters -25%] epoch 2: loss 0.1127  val_acc 0.9312
+  [filters -25%] epoch 3: loss 0.1044  val_acc 0.9346
+filters -25%: widths (24, 48, 96, 150)  params 759,484  acc before ft 0.8773 after 0.9320  lat b1 0.385 ms
+  [filters -50%] epoch 1: loss 0.1932  val_acc 0.9244
+  [filters -50%] epoch 2: loss 0.1545  val_acc 0.9268
+  [filters -50%] epoch 3: loss 0.1459  val_acc 0.9284
+filters -50%: widths (16, 32, 64, 150)  params 495,356  acc before ft 0.8528 after 0.9267  lat b1 0.230 ms
+
+=== 3. Latency and storage, dense vs sparse ===
+{'scope': 'global', 'sparsity': 0.0, 'dense_pt_mb': 3.9525604248046875, 'dense_gzip_mb': 3.6701841354370117, 'csr_pt_mb': 11.852106094360352, 'latency_b1_ms': 0.5085835000500083, 'latency_b64_ms': 23.440812510671094}
+{'scope': 'global', 'sparsity': 0.5, 'dense_pt_mb': 3.9525604248046875, 'dense_gzip_mb': 2.159489631652832, 'csr_pt_mb': 5.931024551391602, 'latency_b1_ms': 0.31858347938396037, 'latency_b64_ms': 23.138417018344626}
+{'scope': 'global', 'sparsity': 0.75, 'dense_pt_mb': 3.9525604248046875, 'dense_gzip_mb': 1.2518196105957031, 'csr_pt_mb': 2.9706363677978516, 'latency_b1_ms': 0.6493745022453368, 'latency_b64_ms': 23.401979502523318}
+{'scope': 'global', 'sparsity': 0.9, 'dense_pt_mb': 3.9525604248046875, 'dense_gzip_mb': 0.6660661697387695, 'csr_pt_mb': 1.1943302154541016, 'latency_b1_ms': 0.5311044806148857, 'latency_b64_ms': 22.590187494643033}
+{'scope': 'global', 'sparsity': 0.95, 'dense_pt_mb': 3.9525604248046875, 'dense_gzip_mb': 0.4523353576660156, 'csr_pt_mb': 0.6022281646728516, 'latency_b1_ms': 0.7040620257612318, 'latency_b64_ms': 21.906541485805064}
+{'scope': 'layer', 'sparsity': 0.5, 'dense_pt_mb': 3.9525604248046875, 'dense_gzip_mb': 2.1655750274658203, 'csr_pt_mb': 5.931207656860352, 'latency_b1_ms': 0.3040834853891283, 'latency_b64_ms': 22.3365000274498}
+{'scope': 'layer', 'sparsity': 0.75, 'dense_pt_mb': 3.9525604248046875, 'dense_gzip_mb': 1.2608137130737305, 'csr_pt_mb': 2.9707584381103516, 'latency_b1_ms': 0.5398959910962731, 'latency_b64_ms': 22.40341651486233}
+{'scope': 'layer', 'sparsity': 0.9, 'dense_pt_mb': 3.9525604248046875, 'dense_gzip_mb': 0.6722812652587891, 'csr_pt_mb': 1.1943302154541016, 'latency_b1_ms': 0.6956249999348074, 'latency_b64_ms': 22.09966696682386}
+{'scope': 'layer', 'sparsity': 0.95, 'dense_pt_mb': 3.9525604248046875, 'dense_gzip_mb': 0.4587574005126953, 'csr_pt_mb': 0.6022281646728516, 'latency_b1_ms': 0.7223124848678708, 'latency_b64_ms': 22.107958502601832}
+fc1 sparsity 0.00 batch   1: dense 0.0246 ms  CSR 9.1482 ms
+fc1 sparsity 0.00 batch  64: dense 0.2080 ms  CSR 33.1480 ms
+fc1 sparsity 0.50 batch   1: dense 0.0252 ms  CSR 4.7485 ms
+fc1 sparsity 0.50 batch  64: dense 0.2520 ms  CSR 16.4473 ms
+fc1 sparsity 0.90 batch   1: dense 0.0248 ms  CSR 1.0253 ms
+fc1 sparsity 0.90 batch  64: dense 0.2227 ms  CSR 3.6820 ms
+fc1 sparsity 0.95 batch   1: dense 0.0250 ms  CSR 0.4805 ms
+fc1 sparsity 0.95 batch  64: dense 0.2418 ms  CSR 1.9506 ms
+fc1 sparsity 0.99 batch   1: dense 0.0248 ms  CSR 0.1008 ms
+fc1 sparsity 0.99 batch  64: dense 0.2397 ms  CSR 0.5070 ms
+
+=== 4. Distillation ===
+  [student_plain] epoch 1: loss 0.5307  val_acc 0.8680
+  [student_plain] epoch 2: loss 0.3380  val_acc 0.8816
+  [student_plain] epoch 3: loss 0.2916  val_acc 0.8862
+  [student_plain] epoch 4: loss 0.2627  val_acc 0.8928
+  [student_plain] epoch 5: loss 0.2403  val_acc 0.8928
+  [student_plain] epoch 6: loss 0.2227  val_acc 0.9022
+  [student_plain] epoch 7: loss 0.2082  val_acc 0.9078
+  [student_plain] epoch 8: loss 0.1956  val_acc 0.9054
+  [student_plain] epoch 9: loss 0.1867  val_acc 0.9076
+  [student_plain] epoch 10: loss 0.1808  val_acc 0.9072
+student_plain {'params': 105866, 'nonzero_params': 105866, 'size_mb': 0.4071502685546875, 'flops': 2234112, 'latency_b1_ms': 0.07789552910253406, 'latency_b64_ms': 3.2827289833221585, 'acc': 0.91, 'train_s': 25.71622679202119, 'epochs': 10}
+  [student_kd] epoch 1: loss 2.0871  val_acc 0.8560
+  [student_kd] epoch 2: loss 0.8074  val_acc 0.8892
+  [student_kd] epoch 3: loss 0.5987  val_acc 0.8910
+  [student_kd] epoch 4: loss 0.4756  val_acc 0.9000
+  [student_kd] epoch 5: loss 0.4101  val_acc 0.9040
+  [student_kd] epoch 6: loss 0.3662  val_acc 0.9032
+  [student_kd] epoch 7: loss 0.3352  val_acc 0.8988
+  [student_kd] epoch 8: loss 0.3114  val_acc 0.9060
+  [student_kd] epoch 9: loss 0.2977  val_acc 0.9060
+  [student_kd] epoch 10: loss 0.2889  val_acc 0.9084
+student_kd {'params': 105866, 'nonzero_params': 105866, 'size_mb': 0.4071502685546875, 'flops': 2234112, 'latency_b1_ms': 0.08733352296985686, 'latency_b64_ms': 3.4953539725393057, 'acc': 0.9091, 'train_s': 58.28161262499634, 'epochs': 10}
