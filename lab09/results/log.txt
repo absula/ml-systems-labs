@@ -1,0 +1,55 @@
+{'platform': 'macOS-26.6.2-arm64-arm-64bit', 'machine': 'arm64', 'cpu_count': 8, 'python': '3.11.8', 'torch': '2.3.1', 'onnxruntime': '1.18.0', 'power_source': "Now drawing from 'Battery Power'", 'load_avg_1_5_15': (2.787109375, 5.22216796875, 6.638671875), 'cpu_percent_before': 15.6, 'mem_available_gb': 2.4373016357421875, 'warmup': 10, 'reps': 100, 'seed': 42, 'threads': 4}
+
+=== 2. Single-sample latency ===
+steady state (warm-up 10, 100 reps): {'p50': 0.083292, 'p95': 0.13417949999999995, 'p99': 0.21177000000000012, 'mean': 0.09239877, 'std': 0.02733240652882764, 'min': 0.081917, 'max': 0.2385}
+cold process: import torch 685 ms, load 447 ms, first 5 calls [0.3376, 0.0974, 0.0831, 0.0841, 0.0792]
+cold process: import torch 659 ms, load 428 ms, first 5 calls [0.3227, 0.0933, 0.0833, 0.0843, 0.08]
+cold process: import torch 642 ms, load 436 ms, first 5 calls [0.337, 0.0929, 0.0942, 0.0837, 0.0796]
+cold process: import torch 671 ms, load 430 ms, first 5 calls [0.3411, 0.096, 0.0846, 0.0857, 0.0819]
+cold process: import torch 661 ms, load 452 ms, first 5 calls [0.3446, 0.0944, 0.0843, 0.0852, 0.081]
+
+=== 3. Throughput vs batch size ===
+batch    1: 0.151 ms  ->  6,611 samples/s
+batch    2: 0.182 ms  ->  10,969 samples/s
+batch    4: 0.197 ms  ->  20,322 samples/s
+batch    8: 0.332 ms  ->  24,083 samples/s
+batch   16: 0.855 ms  ->  18,716 samples/s
+batch   32: 1.350 ms  ->  23,697 samples/s
+batch   64: 2.602 ms  ->  24,597 samples/s
+batch  128: 5.019 ms  ->  25,503 samples/s
+
+=== 4. CPU threads ===
+batch   1 threads 1: 0.145 ms  speedup 1.00x
+batch   1 threads 2: 0.116 ms  speedup 1.25x
+batch   1 threads 4: 0.201 ms  speedup 0.72x
+batch   1 threads 8: 0.348 ms  speedup 0.42x
+batch 128 threads 1: 11.267 ms  speedup 1.00x
+batch 128 threads 2: 6.954 ms  speedup 1.62x
+batch 128 threads 4: 4.876 ms  speedup 2.31x
+batch 128 threads 8: 6.888 ms  speedup 1.64x
+
+=== 5. Roofline ===
+matmul   128:    0.006 ms    713.9 GFLOP/s  AI 21 FLOP/B
+matmul   256:    0.034 ms    997.3 GFLOP/s  AI 43 FLOP/B
+matmul   512:    0.235 ms   1141.3 GFLOP/s  AI 85 FLOP/B
+matmul  1024:    2.145 ms   1001.2 GFLOP/s  AI 171 FLOP/B
+matmul  2048:   19.353 ms    887.7 GFLOP/s  AI 341 FLOP/B
+add     65536 (   0.8 MB):    0.016 ms    49.7 GB/s
+add    262144 (   3.0 MB):    0.017 ms   189.7 GB/s
+add   1048576 (  12.0 MB):    0.110 ms   114.3 GB/s
+add   4194304 (  48.0 MB):    1.008 ms    49.9 GB/s
+add  16777216 ( 192.0 MB):    4.407 ms    45.7 GB/s
+add  33554432 ( 384.0 MB):    9.076 ms    44.4 GB/s
+CNN batch 128: 41.3 GFLOP/s, AI ~12.7 FLOP/B
+
+=== 7. PyTorch vs ONNX Runtime ===
+session 0: torch p50 135.9 µs, ORT p50 57.4 µs
+session 1: torch p50 135.6 µs, ORT p50 33.6 µs
+session 2: torch p50 136.6 µs, ORT p50 57.7 µs
+session 3: torch p50 152.7 µs, ORT p50 91.7 µs
+session 4: torch p50 156.7 µs, ORT p50 57.6 µs
+difference 79.0 µs vs run-to-run range 58.1 µs; session medians overlap: False; Mann-Whitney p = 1.39e-160
+
+=== 6. CodeCarbon ===
+training {'duration_s': 17.4555642499472, 'energy_kwh': 2.547280504862278e-05, 'emissions_kg': 1.6130093395329305e-05, 'cpu_energy_kwh': 2.425680226749844e-05, 'ram_energy_kwh': 1.2160027811243405e-06, 'cpu_power_w': 5.0, 'ram_power_w': 0.2458648681640625, 'cpu_model': 'Apple M1', 'country': 'Poland', 'what': 'SmallCNN, 2 epochs, 55k images, CPU 4 threads'}
+inference {'duration_s': 1.0070640839985572, 'energy_kwh': 1.4815217951829457e-06, 'emissions_kg': 9.381410833201064e-07, 'cpu_energy_kwh': 1.412986053360833e-06, 'ram_energy_kwh': 6.853574182211258e-08, 'cpu_power_w': 5.0, 'ram_power_w': 0.24497222900390625, 'cpu_model': 'Apple M1', 'country': 'Poland', 'what': 'student_kd, 10,000 single-image inferences, CPU 4 threads', 'n_inferences': 10000}
