@@ -11,7 +11,7 @@ import numpy as np
 
 HEIGHT = WIDTH = 28
 MIN_VALUE, MAX_VALUE = 0.0, 1.0
-MEAN, STD = 0.5, 0.3530
+MEAN, STD = 0.2860, 0.3530
 CLASSES = ["T-shirt/top", "Trouser", "Pullover", "Dress", "Coat",
            "Sandal", "Shirt", "Sneaker", "Bag", "Ankle boot"]
 

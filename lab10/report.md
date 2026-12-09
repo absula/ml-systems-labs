@@ -92,7 +92,14 @@ The model scores **0.9170 on the fixed 1000** (slightly above its 0.9091 on the 
 
 [`.github/workflows/ci.yml`](../.github/workflows/ci.yml): on every push and pull request, checkout → Python 3.11 (pip cache) → `pip install -r lab10/requirements.txt` → `pytest lab10/tests -v`.
 
-Runs of this workflow are listed on the repository's Actions page.
+Runs (all on [Actions](https://github.com/absula/ml-systems-labs/actions)):
+
+| Run | Commit | Result | What happened |
+|---|---|---|---|
+| [#48399647800](https://github.com/absula/ml-systems-labs/actions/runs/48399647800) | `d48a1cd` first Lab 10 commit | ❌ failed (25 passed, 6 errors) | **Not planned, a real bug CI caught:** `tests/data/fashion_test_1000.npz` was never committed, because the repo-wide `data/` rule in `.gitignore` also matched `lab10/tests/data/`. Locally the file existed, so all tests passed. A classic "works on my machine". |
+| [#48399841698](https://github.com/absula/ml-systems-labs/actions/runs/48399841698) | `577b3fa` adds the file (`!lab10/tests/data/` in `.gitignore`) | ✅ **passed**, 31/31 | the passing run |
+| [#48400013455](https://github.com/absula/ml-systems-labs/actions/runs/48400013455) | `86c2878` **deliberately broken**: normalisation mean in the service changed from 0.2860 to 0.5 | ❌ **failed**, 1 failed / 30 passed | `test_accuracy_on_fixed_1000`: `assert 0.848 >= 0.8891`. A training–serving skew of this kind returns 200 OK and still looks plausible (85% accuracy), so only the regression test notices it. The unit test for normalisation did *not* fail, because it reads the same wrong constant, which shows why an end-to-end accuracy check is needed. |
+| next run | the commit with this report, which restores 0.2860 | ✅ passed | back to green |
 
 ## 6. Monitoring
 
